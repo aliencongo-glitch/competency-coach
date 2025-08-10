@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Competency Coach (No‑build)</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Competency Coach</h1>
+    <div class="actions">
+      <button id="exportPack">Export pack</button>
+      <a class="help" href="#" id="helpLink">Help</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Upload job description</h2>
+      <input id="fileInput" type="file" accept=".pdf,.txt"/>
+      <div class="row">
+        <button id="useSample">Use sample</button>
+        <button id="clearAll">Clear</button>
+      </div>
+      <textarea id="jdText" placeholder="Or paste job description text here…"></textarea>
+      <div class="hint">Tip: If PDF parsing is imperfect, copy/paste the text into the box.</div>
+    </section>
+
+    <section class="card">
+      <h2>2) Detected competencies</h2>
+      <div id="competencies" class="chips"></div>
+    </section>
+
+    <section class="card">
+      <h2>Key bullets extracted</h2>
+      <ul id="bullets" class="bullets"></ul>
+    </section>
+
+    <section class="card wide">
+      <div class="row space-between">
+        <h2>3) Generated questions</h2>
+        <button id="generate">Generate</button>
+      </div>
+      <ol id="questions" class="questions"></ol>
+      <div id="noQs" class="hint">Click Generate to create JD‑aligned questions.</div>
+    </section>
+
+    <section class="card wide">
+      <h2>4) Add STAR story</h2>
+      <div class="grid2">
+        <div>
+          <label>Competency</label>
+          <select id="storyCompetency"></select>
+        </div>
+        <div>
+          <label>Cue word / image</label>
+          <input id="storyCue"/>
+        </div>
+      </div>
+      <label>S/T — Situation / Task</label>
+      <textarea id="storyST" class="small"></textarea>
+      <label>A — Action</label>
+      <textarea id="storyA" class="small"></textarea>
+      <label>R — Result</label>
+      <textarea id="storyR" class="small"></textarea>
+      <div class="row">
+        <button id="saveStory" class="primary">Save story</button>
+        <button id="clearStory">Clear</button>
+      </div>
+      <h3>Your story bank</h3>
+      <div id="storyBank"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>5) Timed practice</h2>
+      <div class="row wrap">
+        <label>Answer length (sec)</label>
+        <input id="duration" type="number" min="30" max="240" value="90" style="width:90px"/>
+        <button id="start" class="primary">Start</button>
+        <button id="pause">Pause</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="questionBox">
+        <div class="label">Question</div>
+        <div id="practiceQ" class="text-lg">Press Start to get a question.</div>
+      </div>
+      <div class="progress">
+        <div id="bar"></div>
+      </div>
+      <div class="right tiny"><span id="remaining">90</span>s remaining</div>
+      <div class="grid2">
+        <div>
+          <label>Notes for improvement</label>
+          <textarea id="notes" class="small"></textarea>
+        </div>
+        <div>
+          <label>Self‑rating (1–5)</label>
+          <select id="rating">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          </select>
+          <div class="hint">Tip: Focus on STAR, brevity, and results.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="helpDialog">
+    <h3>What this app does</h3>
+    <ul>
+      <li>Upload a job description (PDF/TXT) and extract competencies and key bullets.</li>
+      <li>Generate tailored competency questions mapped to the JD.</li>
+      <li>Build an ADHD‑friendly story bank using concise STAR prompts + cue words.</li>
+      <li>Practise with a timer and add notes + a self‑rating.</li>
+      <li>Export your personalised prep pack as a JSON file.</li>
+    </ul>
+    <button id="closeHelp">Close</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
